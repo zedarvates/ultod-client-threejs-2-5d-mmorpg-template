@@ -8,12 +8,12 @@
   ],
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build && npm run check:bundle",
+    "build": "tsc --noEmit && vite build && node scripts/generate-offline-sw.mjs && npm run check:bundle",
     "check:audit": "npm audit --audit-level=moderate",
     "check:bundle": "node scripts/check-build-chunks.mjs",
     "check:packages": "node scripts/check-package-consumers.mjs",
     "preview": "vite preview",
-   "test:e2e": "playwright test",
+    "test:e2e": "playwright test",
     "test:multiplayer-pilot": "node --test tests/multiplayer-pilot.test.mjs",
     "check:public-boundary": "node scripts/check-public-boundary.mjs",
     "check:content-sdk": "npm --workspace @ultod/content-sdk run typecheck",
@@ -31,7 +31,7 @@
     "@types/ws": "^8.18.1",
     "typescript": "^5.6.3",
     "vite": "^6.4.5",
-    "ws": "^8.21.3"
+    "ws": "^8.23.1"
   },
   "license": "MIT"
 }
