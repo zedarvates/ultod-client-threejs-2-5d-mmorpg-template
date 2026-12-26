@@ -2,6 +2,7 @@
 import { createHash } from "node:crypto";
 import { readdir, readFile, stat, writeFile } from "node:fs/promises";
 import { join, relative, sep } from "node:path";
+import { fileURLToPath } from "node:url";
 
 const DEFAULT_BASE = "/ultod-client-threejs-2-5d-mmorpg-template/";
 
@@ -18,7 +19,7 @@ const basePath = normalizeBasePath(process.env.VITE_BASE_PATH);
 const scopeId = createHash("sha256").update(basePath).digest("hex").slice(0, 12);
 const cachePrefix = `ultod-offline-${scopeId}-`;
 const distDir = new URL("../dist/", import.meta.url);
-const distPath = distDir.pathname;
+const distPath = fileURLToPath(distDir);
 const indexPath = join(distPath, "index.html");
 
 async function walk(dir) {
